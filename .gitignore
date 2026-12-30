@@ -1,0 +1,22 @@
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# PlatformIO
+.pio/
+.pio_core/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node
+gui/frontend/node_modules/
+
+
+# Artefactos generados por el hook de PlatformIO (.ino -> .cpp companero)
+# Los .cpp reales del firmware viven en Devices/*/shared/ y NO se ignoran.
+/Devices/**/drum_*.cpp
+/Devices/**/guitar_*.cpp

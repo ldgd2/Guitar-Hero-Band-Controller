@@ -1,0 +1,62 @@
+{
+  "ps3_gh": {
+    "id": "ps3_gh",
+    "enum": "PROFILE_PS3_PS2_GH",
+    "name": "PlayStation 3 y PlayStation 2 (Guitar Hero)",
+    "compatibility": "PS2, PS3, PCSX2, RPCS3, PC",
+    "desc": "Emulación nativa RedOctane (VID:0x12BA) para guitarras y baterías Guitar Hero.",
+    "instrumentDesc": "RedOctane VID:0x12BA (Guitarras y Baterías)",
+    "recommended": true,
+    "vid": "0x12BA",
+    "pid_strings": "0x0100",
+    "pid_drums": "0x0120"
+  },
+  "ps3_rb": {
+    "id": "ps3_rb",
+    "enum": "PROFILE_PS3_PS4_RB",
+    "name": "PlayStation 3 y PlayStation 4 (Rock Band)",
+    "compatibility": "PS3, PS4 (Legacy), RPCS3, PC",
+    "desc": "Emulación Harmonix (VID:0x12BA) para Rock Band y emuladores.",
+    "instrumentDesc": "Harmonix VID:0x12BA (Guitarras y Baterías RB)",
+    "recommended": false,
+    "vid": "0x12BA",
+    "pid_strings": "0x0200",
+    "pid_drums": "0x0220"
+  },
+  "xinput": {
+    "id": "xinput",
+    "enum": "PROFILE_XINPUT_PC",
+    "name": "PC y Xbox 360 (XInput)",
+    "compatibility": "Clone Hero, YARG, Fortnite Festival, Steam, Windows",
+    "desc": "Emulación nativa Microsoft XInput (VID:0x045E, PID:0x028E) de baja latencia.",
+    "instrumentDesc": "Microsoft VID:0x045E (XInput nativo sub-1ms)",
+    "recommended": false,
+    "vid": "0x045E",
+    "pid_strings": "0x028E",
+    "pid_drums": "0x028E"
+  },
+  "switch": {
+    "id": "switch",
+    "enum": "PROFILE_SWITCH_WII",
+    "name": "Nintendo Switch y Wii",
+    "compatibility": "Nintendo Switch, Wii, Homebrew",
+    "desc": "Emulación Switch Hori Pad (VID:0x0F0D, PID:0x0092) para juegos de ritmo en Switch.",
+    "instrumentDesc": "Hori VID:0x0F0D (Switch Gamepad HID)",
+    "recommended": false,
+    "vid": "0x0F0D",
+    "pid_strings": "0x0092",
+    "pid_drums": "0x0092"
+  },
+  "universal": {
+    "id": "universal",
+    "enum": "PROFILE_UNIVERSAL_PC",
+    "name": "PC Universal (DirectInput)",
+    "compatibility": "Linux, macOS, PC genérico",
+    "desc": "Gamepad HID estándar compatible con cualquier sistema operativo sin controladores.",
+    "instrumentDesc": "Gamepad estándar USB HID",
+    "recommended": false,
+    "vid": "0x1209",
+    "pid_strings": "0x2040",
+    "pid_drums": "0x2040"
+  }
+}

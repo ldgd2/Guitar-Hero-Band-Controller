@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@600;700&display=swap');
+@import './shared/animations/animations.css';
+
+@font-face {
+  font-family: 'Rocking';
+  src: url('./assets/fonts/textMenu/Rocking.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Typography Tokens */
+  --font-display: 'Teko', sans-serif;
+  --font-heading: 'Teko', sans-serif;
+  --font-label: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+  --font-btn: var(--font-label);
+  --font-card-title: var(--font-label);
+
+  /* Shape & Geometry Tokens (Component Shapes) */
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-badge: 4px;
+  --radius-panel: 10px;
+  --radius-meter: 3px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --border-width: 1px;
+  --border-width-btn: 1px;
+  --border-width-card: 1px;
+
+  /* Colors */
+  --bg-main: #0c0e12;
+  --bg-surface: #12151b;
+  --bg-card: #181c24;
+  --bg-card-hover: #1e232e;
+  --bg-elevated: #242a36;
+  --bg-input: #0e1117;
+
+  --border-subtle: #1e2430;
+  --border-strong: #2a3342;
+  --border-accent: #ff9f1c;
+
+  --accent-primary: #ff9f1c;
+  --accent-hover: #ffb040;
+  --accent-glow: rgba(255, 159, 28, 0.12);
+  --accent-dim: rgba(255, 159, 28, 0.08);
+
+  --text-primary: #f0f2f5;
+  --text-secondary: #9aa3b2;
+  --text-muted: #5a6476;
+  --text-inverse: #080a0f;
+
+  --color-green: #2ecc71;
+  --color-red: #e74c3c;
+  --color-yellow: #f1c40f;
+  --color-blue: #38bdf8;
+  --color-orange: #ff9f1c;
+
+  /* Shadows & Elevation */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.85);
+  --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-btn-hover: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252a35;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Focus outlines */
+button:focus-visible,
+div[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Utility Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth hover transitions for all interactive elements */
+button,
+[role="button"] {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,9 @@
+{
+    "auto_scan_com": true,
+    "default_baudrate": "115200",
+    "animation_fps": "60 FPS",
+    "log_level": "Avanzado",
+    "audio_clicks": true,
+    "high_contrast_glow": true,
+    "eeprom_auto_backup": true
+}

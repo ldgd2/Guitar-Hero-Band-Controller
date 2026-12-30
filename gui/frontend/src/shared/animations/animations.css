@@ -1,0 +1,177 @@
+/* ═══════════════════════════════════════════════════════
+   ENCORE – Global Animations System
+   ═══════════════════════════════════════════════════════ */
+
+/* Spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade In Scale */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Slide In Right */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide In Left */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Pulse ring around icons/buttons */
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 var(--accent-glow, rgba(255,159,28,0.4)); }
+  70%  { box-shadow: 0 0 0 10px rgba(255,159,28,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,159,28,0); }
+}
+
+/* Float soft */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* Gradient shift */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Utility Classes ── */
+
+.anim-fade-in {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-fade-scale {
+  animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-slide-right {
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-slide-left {
+  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-pulse-ring {
+  animation: pulseRing 2s infinite;
+}
+
+.anim-float {
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+.anim-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* ═══════════════════════════════════════════════════════
+   GUITAR HERO: METALLICA – TRANSICIÓN DE CÁMARA ZOOM Y RESPLANDOR
+   Secuencia rápida (~0.30s) estilo concierto:
+   Fotograma 1 (0% - 35%):  Zoom hacia el héroe con tilt de cámara (-1.8°) y aberración.
+   Fotograma 2 (36% - 62%): Movimiento errático de cámara (+2.0°) antes de pasar a normal.
+   Fotograma 3 (63% - 82%): Impacto y sobreimpulso cercano a 1:1 (scale 1.04).
+   Fotograma 4 (83% - 100%): Bloqueo nítido y cristalino en 1:1 (scale 1).
+   ═══════════════════════════════════════════════════════ */
+
+@keyframes ghDoubleZoomFocusTransition {
+  /* Fotograma 1: Golpe de zoom profundo hacia el héroe con inclinación */
+  0%, 35% {
+    transform: scale(2.15) translate3d(-12px, 8px, 0) rotate(-1.8deg);
+    filter: blur(1.5px) brightness(1.10) drop-shadow(4px 0 0 rgba(255, 30, 60, 0.35)) drop-shadow(-4px 0 0 rgba(0, 220, 255, 0.35));
+  }
+  /* Fotograma 2: Movimiento errático de cámara previo al corte */
+  36%, 62% {
+    transform: scale(2.18) translate3d(14px, -10px, 0) rotate(2.0deg);
+    filter: blur(1px) brightness(1.12) drop-shadow(-4px 0 0 rgba(255, 30, 60, 0.40)) drop-shadow(4px 0 0 rgba(0, 220, 255, 0.40));
+  }
+  /* Fotograma 3: Corte seco con ligero sobreimpulso */
+  63%, 82% {
+    transform: scale(1.04) translate3d(-3px, 2px, 0) rotate(-0.4deg);
+    filter: blur(0px) brightness(1.02) drop-shadow(2px 0 0 rgba(255, 30, 60, 0.18)) drop-shadow(-2px 0 0 rgba(0, 220, 255, 0.18));
+  }
+  /* Fotograma 4: Bloqueo nítido definitivo en 1:1 */
+  83%, 100% {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+    filter: blur(0px) brightness(1) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  }
+}
+
+/* Pulso del resplandor de concierto sincronizado con el zoom */
+@keyframes ghDazzleGlowPulse {
+  0%, 35%   { opacity: 0.40; }
+  36%, 62%  { opacity: 0.50; }
+  63%, 100% { opacity: 0; }
+}
+
+.gh-camera-impact,
+.gh-view-focus,
+.gh-double-zoom-transition {
+  animation: ghDoubleZoomFocusTransition 0.30s linear forwards;
+  will-change: transform, filter;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Capa de resplandor de concierto centrada en el héroe de la pantalla */
+.gh-dazzle-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at var(--focal-origin, 72% 50%),
+    rgba(255, 245, 215, 0.24) 0%,
+    rgba(255, 210, 120, 0.12) 30%,
+    rgba(255, 150, 45, 0.05) 55%,
+    transparent 72%
+  );
+  animation: ghDazzleGlowPulse 0.30s linear forwards;
+  will-change: opacity;
+}
+
+.gh-page-reveal {
+  animation: ghDoubleZoomFocusTransition 0.30s linear forwards;
+  will-change: transform, filter;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.gh-hero-impact,
+.gh-hero-focus,
+.gh-dramatic-image,
+.gh-image-impact {
+  transform: translateZ(0);
+  will-change: transform, filter;
+}
+
+.gh-backdrop-reveal {
+  transform: translateZ(0);
+  will-change: filter, opacity;
+}
+
+.gh-ui-reveal {
+  transform: translateZ(0);
+  will-change: filter, opacity;
+}

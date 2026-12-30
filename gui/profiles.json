@@ -1,0 +1,59 @@
+{
+    "Drum_Default_Mesh": {
+        "instrument": "drum",
+        "description": "Perfil estandar para parches de malla (Mesh Heads)",
+        "thresholds": [
+            40,
+            50,
+            45,
+            55,
+            45,
+            60
+        ],
+        "gains": [
+            1.2,
+            1.0,
+            1.1,
+            1.0,
+            1.1,
+            1.4
+        ],
+        "debounce_ms": 25,
+        "crosstalk_suppression": 30,
+        "scan_time_us": 2500,
+        "velocity_curve": "Linear"
+    },
+    "Drum_Rubber_Hard": {
+        "instrument": "drum",
+        "description": "Perfil de alta absorcion para pads de goma dura",
+        "thresholds": [
+            70,
+            80,
+            75,
+            85,
+            75,
+            90
+        ],
+        "gains": [
+            1.5,
+            1.3,
+            1.4,
+            1.3,
+            1.4,
+            1.6
+        ],
+        "debounce_ms": 35,
+        "crosstalk_suppression": 50,
+        "scan_time_us": 3000,
+        "velocity_curve": "Exponential"
+    },
+    "Guitar_Default_Rock": {
+        "instrument": "strings",
+        "description": "Perfil estandar para guitarra / bajo con switch mecanico",
+        "strum_debounce_ms": 15,
+        "fret_debounce_ms": 10,
+        "whammy_deadzone": 50,
+        "whammy_max": 950,
+        "tilt_threshold": 400
+    }
+}

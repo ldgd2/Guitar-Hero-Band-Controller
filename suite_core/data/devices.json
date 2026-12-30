@@ -1,0 +1,52 @@
+{
+  "1A86:7523": {
+    "chip": "CH340",
+    "description": "USB-SERIAL CH340 (Arduino Nano / LGT8F328P)",
+    "recommended_targets": ["drum_nano_lgt8f", "drum_nano_atmega", "guitar_nano_lgt8f", "guitar_nano_atmega"]
+  },
+  "1A86:5523": {
+    "chip": "CH341",
+    "description": "USB-SERIAL CH341 (Arduino Clone)",
+    "recommended_targets": ["drum_nano_atmega", "guitar_nano_atmega"]
+  },
+  "10C4:EA60": {
+    "chip": "CP2102",
+    "description": "Silicon Labs CP2102 USB to UART Bridge",
+    "recommended_targets": ["drum_nano_lgt8f", "drum_nano_atmega", "guitar_nano_lgt8f", "guitar_nano_atmega"]
+  },
+  "0403:6001": {
+    "chip": "FT232R",
+    "description": "FTDI FT232R USB UART",
+    "recommended_targets": ["drum_nano_atmega", "guitar_nano_atmega"]
+  },
+  "2341:8036": {
+    "chip": "ATmega32U4",
+    "description": "Arduino Leonardo / Pro Micro (Native USB)",
+    "recommended_targets": ["drum_promicro_usb", "drum_promicro_wireless", "guitar_promicro_usb", "guitar_promicro_wireless"]
+  },
+  "2341:0036": {
+    "chip": "ATmega32U4",
+    "description": "Arduino Leonardo Bootloader",
+    "recommended_targets": ["drum_promicro_usb", "guitar_promicro_usb"]
+  },
+  "1B4F:9205": {
+    "chip": "ATmega32U4",
+    "description": "SparkFun Pro Micro 5V / 16MHz",
+    "recommended_targets": ["drum_promicro_usb", "drum_promicro_wireless", "guitar_promicro_usb", "guitar_promicro_wireless"]
+  },
+  "1B4F:9206": {
+    "chip": "ATmega32U4",
+    "description": "SparkFun Pro Micro 3.3V / 8MHz",
+    "recommended_targets": ["drum_promicro_usb", "drum_promicro_wireless", "guitar_promicro_usb", "guitar_promicro_wireless"]
+  },
+  "2E8A:000A": {
+    "chip": "RP2040",
+    "description": "Raspberry Pi Pico (CDC USB Serial)",
+    "recommended_targets": ["drum_pico_usb", "drum_pico_wireless", "guitar_pico_usb", "guitar_pico_wireless"]
+  },
+  "2E8A:0003": {
+    "chip": "RP2040",
+    "description": "Raspberry Pi Pico Bootloader (UF2)",
+    "recommended_targets": ["drum_pico_usb", "guitar_pico_usb"]
+  }
+}

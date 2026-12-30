@@ -1,0 +1,61 @@
+{
+    "radio": {
+        "rf_channel": 108,
+        "data_rate": "2MBPS",
+        "pa_level": "RF24_PA_HIGH",
+        "auto_ack_gameplay": false,
+        "tx_interval_us": 2000
+    },
+    "drum": {
+        "scan_interval_us": 500,
+        "peak_window_us": 800,
+        "pads": {
+            "snare": {
+                "min_thresh": 45,
+                "max_thresh": 900,
+                "retrigger_ms": 12
+            },
+            "tom1": {
+                "min_thresh": 48,
+                "max_thresh": 900,
+                "retrigger_ms": 12
+            },
+            "tom2": {
+                "min_thresh": 48,
+                "max_thresh": 900,
+                "retrigger_ms": 12
+            },
+            "tom3": {
+                "min_thresh": 50,
+                "max_thresh": 900,
+                "retrigger_ms": 12
+            },
+            "cymbal": {
+                "min_thresh": 42,
+                "max_thresh": 850,
+                "retrigger_ms": 12
+            },
+            "kick": {
+                "min_thresh": 75,
+                "max_thresh": 950,
+                "retrigger_ms": 15
+            }
+        },
+        "lgt8f_12bit_scale": 4,
+        "anti_ghosting_double_read": true,
+        "sig_bleed_resistor_kohm": 100
+    },
+    "strings": {
+        "default_instrument": "INST_GUITAR",
+        "whammy_deadzone": 10,
+        "whammy_inverted": false,
+        "strum_debounce_ms": 15,
+        "fret_debounce_ms": 5
+    },
+    "dongle": {
+        "usb_polling_rate_hz": 1000,
+        "bInterval": 1,
+        "marriage_timeout_ms": 30000,
+        "oled_enabled": true
+    }
+}

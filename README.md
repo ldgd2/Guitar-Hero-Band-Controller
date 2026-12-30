@@ -41,23 +41,20 @@ A complete wireless controller system for **Guitar Hero**, **Rock Band**, and si
 
 ---
 
-## System Architecture
+## System Architecture (1 Control : 1 Dedicated Dongle)
+
+For competitive-grade zero packet collisions, dedicated 1000Hz USB polling, and maximum wireless stability, each controller pairs 1:1 with a dedicated USB Dongle. Dongles are **universal**—any dongle can dynamically marry any instrument (Guitar, Bass, Drums) by pressing the PAIR button:
 
 ```
-┌─────────────────┐
-│   GUITAR 1      │───┐
-│   Arduino Nano  │   │
-└─────────────────┘   │     ┌──────────────────────┐
-                      │     │                      │
-┌─────────────────┐   │     │   DONGLE HUB         │
-│   GUITAR 2      │───┼────>│   Raspberry Pi Pico  │────> PC (USB)
-│   Arduino Nano  │   │     │   + OLED Display     │
-└─────────────────┘   │     │                      │
-                      │     └──────────────────────┘
-┌─────────────────┐   │
-│   DRUMS         │───┘
-│   Pro Micro     │
-└─────────────────┘
+┌─────────────────┐       ┌──────────────────────┐
+│   GUITAR        │~~~~~~>│   DEDICATED DONGLE 1 │────> PC (USB Gamepad 1)
+│   Arduino Nano  │ 2.4GHz│   Raspberry Pi Pico  │
+└─────────────────┘       └──────────────────────┘
+
+┌─────────────────┐       ┌──────────────────────┐
+│   DRUMS         │~~~~~~>│   DEDICATED DONGLE 2 │────> PC (USB Gamepad 2)
+│   Pro Micro     │ 2.4GHz│   Raspberry Pi Pico  │
+└─────────────────┘       └──────────────────────┘
 ```
 
 ---
@@ -68,6 +65,7 @@ Each instrument has detailed documentation with component lists, wiring diagrams
 
 | Instrument | English | Español |
 |------------|---------|---------|
+| **Core Ecosystem (Shared)** | [README.md](./shared/README.md) | [README.md](./shared/README.md) |
 | **Guitar / Bass** | [README_EN.md](./strings/README_EN.md) | [README_ES.md](./strings/README_ES.md) |
 | **Drums** | [README_EN.md](./Drum/README_EN.md) | [README_ES.md](./Drum/README_ES.md) |
 | **Dongle Hub** | [README_EN.md](./Dongle/README_EN.md) | [README.md](./Dongle/README.md) |
@@ -180,23 +178,20 @@ Un sistema completo de controladores inalámbricos para **Guitar Hero**, **Rock 
 
 ---
 
-## Arquitectura del Sistema
+## Arquitectura del Sistema (1 Control : 1 Dongle Dedicado)
+
+Para garantizar cero colisiones de paquetes RF, sondeo USB dedicado de 1000Hz y máxima estabilidad en torneos, cada control se empareja 1:1 con su propio Dongle USB dedicado. Los dongles son **universales**: cualquier dongle puede casarse dinámicamente con cualquier instrumento (Guitarra, Bajo, Batería) simplemente presionando el botón PAIR:
 
 ```
-┌─────────────────┐
-│   GUITARRA 1    │───┐
-│   Arduino Nano  │   │
-└─────────────────┘   │     ┌──────────────────────┐
-                      │     │                      │
-┌─────────────────┐   │     │   DONGLE HUB         │
-│   GUITARRA 2    │───┼────>│   Raspberry Pi Pico  │────> PC (USB)
-│   Arduino Nano  │   │     │   + Pantalla OLED    │
-└─────────────────┘   │     │                      │
-                      │     └──────────────────────┘
-┌─────────────────┐   │
-│   BATERÍA       │───┘
-│   Pro Micro     │
-└─────────────────┘
+┌─────────────────┐       ┌──────────────────────┐
+│   GUITARRA      │~~~~~~>│   DONGLE DEDICADO 1  │────> PC (USB Gamepad 1)
+│   Arduino Nano  │ 2.4GHz│   Raspberry Pi Pico  │
+└─────────────────┘       └──────────────────────┘
+
+┌─────────────────┐       ┌──────────────────────┐
+│   BATERÍA       │~~~~~~>│   DONGLE DEDICADO 2  │────> PC (USB Gamepad 2)
+│   Pro Micro     │ 2.4GHz│   Raspberry Pi Pico  │
+└─────────────────┘       └──────────────────────┘
 ```
 
 ---
@@ -207,6 +202,7 @@ Cada instrumento tiene documentación detallada con lista de componentes, diagra
 
 | Instrumento | English | Español |
 |-------------|---------|---------|
+| **Ecosistema Modular (Shared)** | [README.md](./shared/README.md) | [README.md](./shared/README.md) |
 | **Guitarra / Bajo** | [README_EN.md](./strings/README_EN.md) | [README_ES.md](./strings/README_ES.md) |
 | **Batería** | [README_EN.md](./Drum/README_EN.md) | [README_ES.md](./Drum/README_ES.md) |
 | **Dongle Hub** | [README_EN.md](./Dongle/README_EN.md) | [README.md](./Dongle/README.md) |
@@ -292,25 +288,29 @@ Proyecto desarrollado para la comunidad de Guitar Hero.
 ## Estructura del Proyecto / Project Structure
 
 ```
-Guitar Hero/
+Guitar-Hero-Band-Controller/
 ├── README.md                    # This file / Este archivo
 ├── LICENSE                      # Project license / Licencia del proyecto
-├── Dongle/
-│   ├── README.md                # Español
-│   ├── README_EN.md             # English
-│   ├── dongle.py                # Main code
-│   └── boot.py                  # USB HID config
-├── strings/
-│   ├── README_ES.md             # Español
-│   ├── README_EN.md             # English
-│   └── string_controller.ino    # Arduino code
-├── Drum/
-│   ├── README_ES.md             # Español
-│   ├── README_EN.md             # English
-│   └── drum_controller.ino      # Arduino code
-├── Microphone/
-│   └── Microphone.md            # Info
-└── 3D-Models/                   # Coming soon / Próximamente
+├── platformio.ini               # Entornos de compilacion multi-MCU
+├── suite_core/                  # Nucleo de dominio compartido (CLI + GUI + hooks PIO)
+│   ├── targets.py               # Catalogo de firmware y aliases de entornos
+│   ├── config.py                # Config de banda -> Devices/shared/BandConfig.h
+│   ├── hardware/                # Deteccion de puertos COM y protocolo serial
+│   ├── profiles/                # Perfiles de consola USB y calibracion
+│   ├── compiler/                # Build, flasheo, toolchain y workers
+│   ├── firmware/                # Sincronizacion .ino -> .cpp companero
+│   └── data/                    # targets.json, devices.json, console_profiles.json
+├── Devices/
+│   ├── Drum/                    # Firmware bateria (Nano, Pro Micro, RP2040)
+│   ├── strings/                 # Firmware guitarra/bajo
+│   ├── Dongle/                  # Receptor MicroPython para Raspberry Pi Pico
+│   └── shared/                  # Drivers y managers compartidos (C++)
+├── cli/                         # CLI interactivo Rich (python cli/main.py)
+├── gui/                         # App de escritorio pywebview + frontend React/Vite
+├── config/                      # project_config.json y calibration_profiles.json
+├── tools/pio_hooks/             # Hooks pre-build de PlatformIO
+├── tests/                       # Tests pytest del nucleo suite_core
+└── resource/                    # Diagramas y recursos
 ```
 
 ---

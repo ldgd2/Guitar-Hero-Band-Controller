@@ -1,0 +1,18 @@
+{
+  "name": "BandControllerCore",
+  "version": "1.0.0",
+  "description": "Shared modular ecosystem for Guitar Hero Band Controller devices",
+  "keywords": "guitar-hero, rock-band, controller, nrf24l01, bitstream",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ldgd2/Guitar-Hero-Band-Controller.git"
+  },
+  "frameworks": "arduino",
+  "platforms": "atmelavr",
+  "dependencies": {
+    "nrf24/RF24": "^1.4.7"
+  },
+  "build": {
+    "includeDir": "."
+  }
+}
